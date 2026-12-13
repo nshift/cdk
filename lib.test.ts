@@ -22,8 +22,8 @@ test('Api creation', () => {
     Name: 'nshift-test-api',
     ProtocolType: 'HTTP',
     CorsConfiguration: {
-      AllowHeaders: ['Authorization'],
-      AllowMethods: ['GET', 'POST'],
+      AllowHeaders: ['*'],
+      AllowMethods: ['*'],
       AllowOrigins: ['*'],
     },
   })
@@ -170,7 +170,7 @@ test('Api deployment', () => {
 })
 
 class Fixtures {
-  static createApi = (stack: cdk.Stack) => createApiGateway('Api', stack)
+  static createApi = (stack: cdk.Stack) => createApiGateway('Api', stack, [])
   static createDocumentBucket = (stack: cdk.Stack) => createBucket('DocumentBucket', stack)
   static createDocumentTable = (stack: cdk.Stack) =>
     createDynamoDbTable('DocumentTable', {
