@@ -12,3 +12,16 @@ The `cdk.json` file tells the CDK Toolkit how to execute your app.
 * `cdk deploy`      deploy this stack to your default AWS account/region
 * `cdk diff`        compare deployed stack with current state
 * `cdk synth`       emits the synthesized CloudFormation template
+
+## CloudFront delivery from a private S3 bucket
+
+```typescript
+import { createBucket, createCloudFrontDistribution } from '@nshift/cdk'
+
+const bucket = createBucket('DocumentBucket', stack)
+const distribution = createCloudFrontDistribution('DocumentDistribution', stack, bucket)
+```
+
+Use `distribution.distributionDomainName` as the hostname for HTTPS links. CloudFront accepts GET and HEAD requests and signs requests to S3 with Origin Access Control. The bucket policy grants this distribution read access to objects. Anyone with a CloudFront URL can view the file.
+
+Keep the bucket private when creating it. The helper does not remove public grants on an existing bucket. Uploads continue to use S3 permissions or presigned S3 URLs.
