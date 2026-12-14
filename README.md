@@ -25,3 +25,18 @@ const distribution = createCloudFrontDistribution('DocumentDistribution', stack,
 Use `distribution.distributionDomainName` as the hostname for HTTPS links. CloudFront accepts GET and HEAD requests and signs requests to S3 with Origin Access Control. The bucket policy grants this distribution read access to objects. Anyone with a CloudFront URL can view the file.
 
 Keep the bucket private when creating it. The helper does not remove public grants on an existing bucket. Uploads continue to use S3 permissions or presigned S3 URLs.
+
+## Schedule a private Lambda
+
+```typescript
+import { createLambdaSchedule } from '@nshift/cdk'
+
+createLambdaSchedule('DailyReminders', {
+  stack,
+  lambda: reminders,
+  expression: 'cron(0 9 * * ? *)',
+  retryAttempts: 0,
+})
+```
+
+Use an EventBridge rate or UTC cron expression. The function receives the original event, including its scheduled `time`. EventBridge gets invoke permission scoped to this rule. An explicit `retryAttempts` applies to target delivery and the function's asynchronous invocations. Use it on a dedicated worker. Omit it to preserve the service defaults.
